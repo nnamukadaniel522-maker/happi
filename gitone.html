@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Record System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h2>Create and Update Student Records</h2>
+
+<input type="text" id="name" placeholder="Student Name">
+<input type="number" id="age" placeholder="Age">
+<input type="text" id="department" placeholder="Department">
+
+<button onclick="addRecord()">Add Record</button>
+
+
+<h3>Student Records</h3>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Department</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody id="recordTable">
+    </tbody>
+
+</table>
+
+
+<script>
+
+let records = JSON.parse(localStorage.getItem("students")) || [];
+
+
+function displayRecords(){
+
+    let table = document.getElementById("recordTable");
+
+    table.innerHTML = "";
+
+    records.forEach((student, index)=>{
+
+        table.innerHTML += `
+        <tr>
+            <td>${student.name}</td>
+            <td>${student.age}</td>
+            <td>${student.department}</td>
+
+            <td>
+                <button onclick="updateRecord(${index})">
+                    Update
+                </button>
+            </td>
+
+        </tr>
+        `;
+
+    });
+
+}
+
+
+
+function addRecord(){
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let department = document.getElementById("department").value;
+
+
+    if(name == "" || age == "" || department == ""){
+        alert("Please fill all fields");
+        return;
+    }
+
+
+    let student = {
+        name: name,
+        age: age,
+        department: department
+    };
+
+
+    records.push(student);
+
+
+    localStorage.setItem("students", JSON.stringify(records));
+
+
+    displayRecords();
+
+
+    // Clear input fields
+    document.getElementById("name").value = "";
+    document.getElementById("age").value = "";
+    document.getElementById("department").value = "";
+
+}
+
+
+
+function updateRecord(index){
+
+    let newName = prompt("Enter new name:", records[index].name);
+    let newAge = prompt("Enter new age:", records[index].age);
+    let newDepartment = prompt("Enter new department:", records[index].department);
+
+
+    if(newName && newAge && newDepartment){
+
+        records[index] = {
+            name: newName,
+            age: newAge,
+            department: newDepartment
+        };
+
+
+        localStorage.setItem("students", JSON.stringify(records));
+
+
+        displayRecords();
+
+    }
+
+}
+
+
+
+displayRecords();
+
+</script>
+
+
+</body>
+</html>
